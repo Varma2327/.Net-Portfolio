@@ -13,7 +13,7 @@ export default function Home() {
       {/* Hero */}
       <Reveal>
         <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight">
-          Hi, I’m <span className="text-blue-400">Akhil Varma</span>
+          Hi, I’m <span className="text-blue-400">Sumanth Ippili</span>
         </h1>
       </Reveal>
 
@@ -21,9 +21,10 @@ export default function Home() {
         <h2 className="mt-3 text-xl md:text-2xl font-semibold text-blue-400/90">
           <Typewriter
             words={[
-              ".NET Developer",
-              "Full Stack Engineer",
-              "React Specialist",
+              "Salesforce Developer",
+              "Salesforce Administrator",
+              "Salesforce Engineer",
+              "Salesforce Architect"
             ]}
             loop={true}
             cursor
@@ -37,14 +38,14 @@ export default function Home() {
 
       <Reveal>
         <p className="mt-5 text-lg max-w-2xl mx-auto leading-relaxed text-zinc-300">
-  <span className="shimmer-text font-semibold">
-    .NET Full Stack Developer
-  </span>{" "}
-  specializing in C#, ASP.NET Core, SQL Server, Azure, and React — building secure APIs,
-  scalable cloud systems, and seamless user experiences.
-</p>
-
-
+          <span className="shimmer-text font-semibold">Certified Salesforce Developer/Administrator</span>{" "}
+          with 3+ years of experience delivering secure, scalable, and high-performing enterprise
+          solutions. Focused on Salesforce <span className="font-semibold">Health Cloud</span> and{" "}
+          <span className="font-semibold">Financial Services Cloud</span>, building with{" "}
+          <span className="font-semibold">Apex</span> and{" "}
+          <span className="font-semibold">Lightning Web Components</span>, and enabling modern
+          CI/CD practices for reliable releases.
+        </p>
       </Reveal>
 
       {/* Buttons */}
@@ -52,7 +53,7 @@ export default function Home() {
         <div className="mt-8 flex items-center justify-center gap-4">
           <a
             href="/resume"
-             className="px-6 py-3 rounded-xl border border-zinc-600 hover:bg-zinc-800 transition"
+            className="px-6 py-3 rounded-xl border border-zinc-600 hover:bg-zinc-800 transition"
           >
             View Resume
           </a>

@@ -14,55 +14,95 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    title: "Employee Management System (.NET & Azure)",
-    stack: "C#, ASP.NET Core, Entity Framework, SQL Server, Azure App Services",
+    title: "Centene Health Cloud – Member Enrollment & Provider Credentialing",
+    stack: "Salesforce Health Cloud, Apex, LWC, MuleSoft, Platform Events, Azure DevOps, Git",
     description:
-      "Role-based portal with secured Web APIs, EF repositories, and SQL Server persistence. Designed for clean domain boundaries, observability, and automated CI/CD to Azure.",
+      "Architected secure, scalable solutions on Health Cloud to streamline member onboarding and provider credentialing, ensuring HIPAA compliance and data integrity.",
     highlights: [
-      "Azure App Services + Azure SQL with GitHub Actions CI/CD",
-      "Swagger/OpenAPI, health checks, telemetry for quick troubleshooting",
+      "Event-driven integrations with core systems via MuleSoft & Platform Events",
+      "Reusable LWC UI framework for care coordinators & clinicians",
+      "CI/CD with Azure DevOps + Git to cut deployment time and improve quality",
     ],
-    tags: [".NET", "Azure", "SQL Server", "APIs", "CI/CD"],
-    liveUrl: "#",
+    tags: ["Health Cloud", "Apex", "LWC", "MuleSoft", "Platform Events", "CI/CD", "Azure DevOps", "HIPAA"],
     caseUrl: "#",
   },
   {
-    title: "Job Tracker (MERN)",
-    stack: "React, Node.js, Express, MongoDB, JWT, Tailwind",
+    title: "Financial Services Cloud – Loan Origination Enhancements",
+    stack: "Salesforce FSC, Apex, LWC, Flows, Validation Rules, REST/SOAP",
     description:
-      "Full-stack job tracking app with auth, CRUD, filters, and responsive UI. Emphasis on reusable components and clear separation between UI and API layers.",
+      "Developed complex features on FSC to improve loan origination and client management with a mix of programmatic and declarative automation.",
     highlights: [
-      "Auth + protected routes + persisted sessions",
-      "Responsive Tailwind UI and meaningful empty states",
+      "Apex services & optimized SOQL for performant processing",
+      "Flows, Process Builder, and Validation Rules to boost operational efficiency",
+      "Profiles/Permission Sets/OWD for secure access control",
     ],
-    tags: ["MERN", "React", "Auth", "CRUD"],
-    liveUrl: "#",
+    tags: ["Financial Services Cloud", "Apex", "LWC", "Flows", "Security", "REST", "SOAP"],
+    caseUrl: "#",
   },
   {
-    title: "Inventory Management Dashboard",
-    stack: "React, ASP.NET Core, SQL Server, Charting",
+    title: "Enterprise Integrations – Real-time Patient 360",
+    stack: "Salesforce Platform Events, MuleSoft, Apex, REST/SOAP APIs",
     description:
-      "Analytics dashboard for stock levels, reorder thresholds, and vendor performance. Optimized SQL with indexes and EF mappings, plus exportable CSV reports and access logs.",
+      "Designed bi-directional integrations to aggregate healthcare data and surface a unified Patient 360 in Salesforce.",
     highlights: [
-      "Optimized queries and indexes for fast reporting",
-      "Downloadable CSV and role-based access",
+      "Platform Events patterns (publish/subscribe) for near real-time sync",
+      "Robust API error handling & retry strategies",
+      "Monitoring & logging for integration observability",
     ],
-    tags: [".NET", "React", "SQL Server", "Reporting"],
+    tags: ["Integrations", "MuleSoft", "Platform Events", "REST", "SOAP"],
+    caseUrl: "#",
   },
   {
-    title: "Service Operations Portal",
-    stack: "C#, ASP.NET Core, Azure Functions, Azure Queue/Blob",
+    title: "LWC Component Library – Reusable UI System",
+    stack: "Lightning Web Components, Apex, SLDS",
     description:
-      "Back-office portal to manage scheduled jobs and file workflows with Azure Functions and queues. Built for resiliency, observability, and easy extension for new job types.",
+      "Built an internal LWC library to accelerate feature delivery and enforce consistency across business units.",
     highlights: [
-      "Queue-driven processing and retry policies",
-      "App Insights dashboards for failures and throughput",
+      "Reusable components (data tables, forms, modals) wired to Apex services",
+      "Accessibility-first patterns and responsive design",
+      "Improved developer velocity with shared UI utilities",
     ],
-    tags: [".NET", "Azure", "Queues", "Functions"],
+    tags: ["LWC", "UI", "Apex", "SLDS"],
+    caseUrl: "#",
+  },
+  {
+    title: "Salesforce DevOps – Source-Driven CI/CD",
+    stack: "Azure DevOps, Git, SFDX, Apex Tests, Change Sets",
+    description:
+      "Spearheaded CI/CD practices with automated testing and gated deployments to increase release reliability.",
+    highlights: [
+      "Automated pipelines with quality gates and test coverage checks (90%+)",
+      "Branch strategy & code reviews to uphold standards",
+      "SFDX project structure and deployment automation",
+    ],
+    tags: ["CI/CD", "Azure DevOps", "Git", "SFDX", "Testing"],
+    caseUrl: "#",
+  },
+  {
+    title: "Admin & Security Hardening",
+    stack: "Salesforce Admin, Flows, Profiles, Permission Sets, OWD, Data Loader",
+    description:
+      "Hardened org security and streamlined operations with declarative automation and robust data practices.",
+    highlights: [
+      "Profiles/Permission Sets/Sharing Rules aligned to least-privilege",
+      "Flows & approval processes to automate critical business steps",
+      "Data Loader playbooks for safe sandbox→prod movements",
+    ],
+    tags: ["Admin", "Security", "Flows", "Data Loader"],
+    caseUrl: "#",
   },
 ];
 
-const CATEGORIES = ["All", ".NET", "MERN", "Azure", "React", "SQL Server"] as const;
+const CATEGORIES = [
+  "All",
+  "Health Cloud",
+  "Financial Services Cloud",
+  "LWC",
+  "Apex",
+  "Integrations",
+  "CI/CD",
+  "Admin",
+] as const;
 
 export default function Projects() {
   const [active, setActive] = useState<(typeof CATEGORIES)[number]>("All");
@@ -159,7 +199,14 @@ function ProjectCard({ project }: { project: Project }) {
         transition duration-200 hover:-translate-y-0.5 hover:border-zinc-500/70
       "
     >
-      <div className="pointer-events-none absolute -inset-px rounded-2xl bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(59,130,246,0.18),transparent)] opacity-0 transition-opacity duration-300 hover:opacity-100" />
+      {/* glow ring */}
+      <div
+        className="
+          pointer-events-none absolute -inset-px rounded-2xl
+          bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(59,130,246,0.18),transparent)]
+          opacity-0 transition-opacity duration-300 hover:opacity-100
+        "
+      />
 
       <div className="relative z-10 space-y-3">
         <div>
@@ -192,6 +239,7 @@ function ProjectCard({ project }: { project: Project }) {
               <a
                 href={project.liveUrl}
                 target="_blank"
+                rel="noreferrer"
                 className="inline-block px-4 py-2 rounded-xl border border-zinc-600 hover:bg-zinc-700 transition"
               >
                 View Live
@@ -201,6 +249,7 @@ function ProjectCard({ project }: { project: Project }) {
               <a
                 href={project.caseUrl}
                 target="_blank"
+                rel="noreferrer"
                 className="inline-block px-4 py-2 rounded-xl border border-zinc-600 hover:bg-zinc-700 transition"
               >
                 Case Study

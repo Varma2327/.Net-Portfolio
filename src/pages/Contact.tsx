@@ -14,8 +14,14 @@ export default function Contact() {
     const form = e.currentTarget;
     const data = new FormData(form);
 
+    // helpful defaults for your inbox
+    if (!data.get("_subject")) {
+      data.append("_subject", "New inquiry for Sumanth Ippili — Salesforce Developer");
+    }
+    data.append("recipient", "Sumanthippili1121@gmail.com");
+
     try {
-      const res = await fetch("https://formspree.io/f/xzzaeede", {
+      const res = await fetch("https://formspree.io/f/xvgwlwdk", {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
@@ -55,14 +61,14 @@ export default function Contact() {
           <ul className="mt-4 space-y-2 text-zinc-200">
             <li>
               📧 Email:{" "}
-              <a className="underline" href="mailto:varma.svs23@gmail.com">
-                varma.svs23@gmail.com
+              <a className="underline" href="mailto:Sumanthippili1121@gmail.com">
+                Sumanthippili1121@gmail.com
               </a>
             </li>
             <li>
               📞 Phone:{" "}
-              <a className="underline" href="tel:+17742537137">
-                +1 (774) 253 7137
+              <a className="underline" href="tel:+15087628128">
+                +1 (508) 762-8128
               </a>
             </li>
           </ul>
@@ -89,6 +95,7 @@ export default function Contact() {
           )}
 
           <form onSubmit={onSubmit} className="space-y-4">
+            {/* honeypot */}
             <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
 
             <div className="grid gap-4 sm:grid-cols-2">

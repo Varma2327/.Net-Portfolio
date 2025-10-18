@@ -1,8 +1,11 @@
 // src/components/Highlights.tsx
 const ITEMS = [
   { k: "3+ yrs", v: "Professional Experience", icon: "💼" },
-  { k: "6+", v: "Production Features Shipped", icon: "🚀" },
-
+  { k: "5 Clouds", v: "Sales | Service | Experience | Health | Financial Services", icon: "☁️" },
+  { k: "10+", v: "Enterprise Integrations (MuleSoft / APIs)", icon: "🔗" },
+  { k: "5+", v: "Certifications & Accreditations", icon: "🎓" },
+  { k: "Team Lead", v: "Mentored Junior Developers", icon: "🧠" },
+  { k: "Agile", v: "End-to-End SDLC Delivery", icon: "⚙️" },
 ];
 
 export default function Highlights() {
